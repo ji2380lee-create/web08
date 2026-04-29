@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boardflix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <aside class="side-rail" id="side-rail">
+      <button class="rail-btn active" id="rail-home">홈</button>
+      <button class="rail-btn" id="rail-popular">인기</button>
+      <button class="rail-btn" id="rail-new">신작</button>
+      <button class="rail-btn" id="rail-favorite">찜</button>
+    </aside>
+
+    <main class="content-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">☰</button>
+        <div class="brand">BOARDFLIX</div>
+        <div class="search-wrap">
+          <input type="search" id="game-search" placeholder="게임 제목, 장르, 설명 검색..." aria-label="게임 검색">
+        </div>
+        <nav class="top-nav">
+          <a href="#" id="nav-home">홈</a>
+          <a href="#" id="nav-list">보드게임</a>
+          <a href="#" id="admin-mode-btn">관리자 모드</a>
+          <a href="#" id="admin-panel-btn" class="hidden">관리자 창</a>
+        </nav>
+      </header>
+
+      <section id="home-view">
+        <section class="hero" id="hero">
+          <div class="hero-overlay">
+            <p class="hero-rank" id="hero-rank">#1 오늘의 추천</p>
+            <h1 id="hero-title">보드게임 타이틀</h1>
+            <p id="hero-desc"></p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="play-featured">▶ 상세보기</button>
+              <button class="ghost-btn" id="shuffle-featured">셔플 추천</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="shelf">
+          <div class="shelf-header">
+            <h2 id="shelf-title">Trending Board Games</h2>
+            <div class="row-actions">
+              <button class="row-scroll" data-dir="-1">◀</button>
+              <button class="row-scroll" data-dir="1">▶</button>
+            </div>
+          </div>
+          <div class="card-row" id="card-row"></div>
+        </section>
+      </section>
+
+      <section id="detail-view" class="detail-view hidden"></section>
+
+      <section id="admin-view" class="admin-view hidden">
+        <header class="admin-header">
+          <h2>관리자 모드</h2>
+          <p>보드게임을 추가/수정/삭제할 수 있습니다.</p>
+        </header>
+        <form id="admin-form" class="admin-form">
+          <input type="hidden" id="admin-game-id">
+          <div class="admin-grid">
+            <input id="admin-name" type="text" placeholder="게임 이름" required>
+            <input id="admin-tag" type="text" placeholder="장르 태그 (예: 전략 / 파티)" required>
+            <input id="admin-image" type="text" placeholder="카드 이미지 경로 (예: img/new.jpg)" required>
+            <input id="admin-detail-image" type="text" placeholder="상세 이미지 경로" required>
+            <input id="admin-short" type="text" placeholder="짧은 소개 문장" required>
+            <input id="admin-players" type="text" placeholder="인원 (예: 2~4인)" required>
+            <input id="admin-play-time" type="text" placeholder="플레이 시간 (예: 30~60분)" required>
+            <input id="admin-age" type="text" placeholder="권장 연령 (예: 8세 이상)" required>
+          </div>
+          <label>
+            <input id="admin-is-new" type="checkbox">
+            신작 게임으로 등록
+          </label>
+          <textarea id="admin-detail" placeholder="상세 설명" rows="4" required></textarea>
+          <textarea id="admin-steps" placeholder="플레이 방법 (한 줄에 1단계)" rows="4" required></textarea>
+          <textarea id="admin-components" placeholder="소품 설명 (한 줄에 이름:설명 형식)" rows="4" required></textarea>
+          <div class="admin-actions">
+            <button type="submit" class="primary-btn" id="admin-submit">게임 추가</button>
+            <button type="button" class="ghost-btn" id="admin-cancel-edit">수정 취소</button>
+          </div>
+        </form>
+        <div id="admin-list" class="admin-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
